@@ -1,0 +1,46 @@
+{
+  "name": "Bitbratz",
+  "manufacturer": "GreasyCratez",
+  "version": "0.1.1",
+  "format": "vst2",
+  "kind": "effect",
+  "uid": "Btbr",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Effect",
+  "shortName": "BITBRATZ",
+  "knobs": [
+    {
+      "parameter": 1,
+      "label": "SmpRate"
+    },
+    {
+      "parameter": 6,
+      "label": "Bits"
+    },
+    {
+      "parameter": 17,
+      "label": "Mix"
+    }
+  ],
+  "shiftKnobs": [
+    {
+      "parameter": 4,
+      "label": "Filter"
+    },
+    {
+      "parameter": 2,
+      "label": "Stutter"
+    },
+    {
+      "parameter": 5,
+      "label": "Seq"
+    }
+  ],
+  "file32": "VST/bitbratz-arm32.so",
+  "file64": "VST/bitbratz-arm64.so",
+  "description": "A bit and sample-rate crusher with a ladder low-pass, a pick-triggered stutter and a 6-step sequencer that steps pitch, sample rate or filter, in the style of the Ottobit Jr. pedal. Every control sits on the pedal's own MIDI CC values.",
+  "author": "GreasyCratez",
+  "url": "",
+  "license": "MIT"
+}

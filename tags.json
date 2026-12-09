@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "bitbratz",
+  "kind": "effect",
+  "style": "lofi-tape",
+  "family": "Lo-fi",
+  "tags": ["bitcrusher", "lo-fi", "stutter", "step-sequencer", "ladder-filter", "tempo-sync", "pedal-style", "circuit-bent"],
+  "clap": [
+    "audio-effect",
+    "distortion",
+    "glitch",
+    "stereo"
+  ],
+  "vst3": "Fx|Distortion"
+}
