@@ -74,6 +74,8 @@ to the side. BENT page unchanged. No maker name, logo or product name anywhere.
 
 ## Status
 
+0.1.2 (2026-12-10): skin only: the status LEDs glow when on and stay dark when off, so a footswitch's state reads at a glance (`tools/led_glow.py`). Built and tested offline 2026-12-10 (validator 0 errors / 0 warnings, host_sim PASS, Q-Links unchanged), released on GitHub 2026-12-10; not installed on an MPC, not seen there yet.
+
 0.1.0 built and tested offline 2026-12-08 (python tools/build_all.py: DSP tests, validator 0 errors / 0 warnings,
 native + arm32 + arm64, host_sim PASS; desktop snapshot looked at); installed on the MPC Key 61 2026-12-08, not seen or heard there yet.
 
@@ -95,4 +97,6 @@ are used for the skin art (licences in tools/fonts).
 
 ## Changes
 
+* **0.1.2** (2026-12-10): The status LED now glows when the pedal is on and stays dark when it is off, so the
+  footswitch's state reads at a glance on the MPC screen. Skin only: sound, parameters and Q-Links unchanged.
 * **0.1.1** (2026-12-09): First release: pedal face, hidden page with the six sequencer steps, MPC tempo sync, BENT page.
