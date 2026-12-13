@@ -8,7 +8,7 @@
 // settings map / factory programs in src/bitbratz_map.h (all shared with the tests). This file resolves the tempo
 // (the MPC's while it plays, else the tapped one, else the TEMPO knob), feeds the engine and formats the values.
 //
-// Threads: built the MoodRing 0.1.3 way. Bitbratz never calls the host, never writes its own parameters and starts no
+// Threads: built the MoodRing 0.1.3 way. Bitbratz never calls the host (the exception: a short report after a preset pick, see gc_preset_report.h), never writes its own parameters and starts no
 // threads. prepare()/reset() can arrive on the UI thread while process() runs (host contract), so they only raise a
 // flag and the engine is reset at the start of the next block, on the audio thread. TAP acts on any change of its
 // parameter (each touch flips it), so nothing has to reset it.
@@ -17,6 +17,7 @@
 // the pedal's CC values; docs/CC-MAP.md shows how to drive the real pedal from an MPC MIDI track.
 
 #include "mpc_plugin.h"
+#include "gc_preset_report.h"   // the MPC's knobs follow a preset pick
 #include "bitbratz_engine.h"
 #include "bitbratz_map.h"
 #include "bitbratz_params.h"
@@ -203,7 +204,7 @@ private:
         i.name = "Bitbratz";
         i.vendor = "GreasyCratez";
         i.uniqueId = MPC_FOURCC('B', 't', 'b', 'r');   // == "uid" in plugin.json
-        i.version = 1000;
+        i.version = 1030;
         i.isInstrument = false;
         i.numInputs = 2;
         i.numOutputs = 2;
@@ -241,4 +242,4 @@ private:
     std::atomic<bool> resetPending_{ true };
 };
 
-MPC_PLUGIN_ENTRY(Bitbratz)
+GC_PLUGIN_ENTRY(Bitbratz)
