@@ -115,10 +115,10 @@ Version 0.1.1, skin only (`tools/make_skin.py`). Real pedal (photo in `briefs/Bi
 | Box | gloss black, blue cast, rounded die-cast corners | gloss black enamel, soft reflection line, clouding, dust, lit rounded edge, contact shadow |
 | Knobs | 4 large spun-aluminium cone tops, 2 smaller, black body | same; conic brushed reflection from a table measured on the photo (numbers only), grooves, dimple, glossy body rim; baked into the page, film strip holds only the pointer |
 | Pointer / print | white triangle, tick ring, thin condensed legends | same; Barlow Semi Condensed print, ticks 1.5 px, stop legends as printed |
-| Wordmark | chunky white block name, script flourish, second-language line | our drawn blocks stacked BIT / BRATZ (pixel-staircase Z) so the wordmark sits wholly between the Q-Link frames of banks A and C, "gc" script beside BIT, 8-bit glyph row under it |
+| Wordmark | chunky white block name, script flourish, second-language line | our drawn blocks stacked BIT / BRATZ (pixel-staircase Z) so the wordmark sits wholly between the Q-Link frames of banks A and C, our pixel crate beside BIT, 8-bit glyph row under it |
 | Lamps | amber, white-hot centre | same, smaller halo |
 | Footswitches | round chrome collar, satin button, rounded hex nut | rendered from a height map, hex nut with cut corners, collar, domed satin button |
-| Mark | maker logo | crate icon and "greasycratez" |
+| Mark | maker logo | crate icon and "GREASYCRATEZ" |
 | Proportions | square-ish box | same, 566 x 620 face plus a slimmer side box for ALT layer and OURS |
 
 Rounds: first draft reviewed, then four look-and-fix passes (paint darker to match the photo's near-black lower half,

@@ -6,9 +6,9 @@ briefs/Bitbratz-ref, never shipped): a gloss black die-cast box seen from above,
 top (the two outer ones of the top row large), a white triangle pointer, printed white tick rings and stop legends in a
 thin condensed letter, a chunky white block name with a small script flourish and a line of little glyphs under it,
 an amber lamp on each side, two chrome footswitches. No maker name, logo, product name or copied artwork: the name
-block is our own drawn BITBRATZ (the Z is a pixel staircase), the flourish is our "gc", the glyph line is a row of
-8-bit icons (crate, pacifier, record, skull, heart, bolt) and the mark between the footswitches is the crate with
-"greasycratez".
+block is our own drawn BITBRATZ (the Z is a pixel staircase), the flourish is our pixel crate, the glyph line is a row
+of 8-bit icons (pacifier, record, skull, heart, bolt) and the mark between the footswitches is the crate with
+"GREASYCRATEZ".
 
 Everything solid is rendered, not drawn flat: height maps and analytic shapes, supersampled, one top-left light, a
 studio environment for chrome, contact shadows on the paint. The knob body and its spun top are baked into the page
@@ -47,7 +47,6 @@ import bent_spec   # noqa: E402
 
 FONT_LABEL = os.path.join(HERE, "fonts", "BarlowSemiCondensed-Medium.ttf")   # OFL (Barlow): the thin condensed print
 FONT_SEMI = os.path.join(HERE, "fonts", "BarlowSemiCondensed-SemiBold.ttf")  # OFL (Barlow)
-FONT_SCRIPT = os.path.join(HERE, "fonts", "SedgwickAve-Regular.ttf")         # OFL (Sedgwick Ave): the "gc" flourish
 
 # ------------------------------------------------------------------------------------------------------------------
 # Parameters: a mirror of src/bitbratz_params.h (checked against build/params.json)
@@ -788,24 +787,14 @@ def wordmark_mask(cap, text="BITBRATZ"):
     return m, total * cap
 
 
-def script_mask(text, size, shear=0.22):
-    """A slanted marker word (the flourish beside the name), as an 'L' mask at print scale."""
-    f = font(FONT_SCRIPT, size * PS)
-    w = int(ImageDraw.Draw(Image.new("L", (4, 4))).textlength(text, font=f)) + int(size * PS)
-    h = int(size * PS * 1.9)
-    m = Image.new("L", (w, h), 0)
-    ImageDraw.Draw(m).text((size * PS * 0.5, size * PS * 0.2), text, font=f, fill=255, stroke_width=max(1, PS // 3), stroke_fill=255)
-    return m.transform((w, h), Image.AFFINE, (1, shear, -shear * h * 0.5, 0, 1, 0), Image.BICUBIC)
-
-
 def crate_mark(p, cx, cy, fill=PRINT):
-    """Our mark where the maker's logo sits: the pixel crate and 'greasycratez' in the face's thin letter."""
-    f_size = 17
-    tw = sum(p.d.textlength(ch, font=font(FONT_LABEL, f_size * PS)) for ch in "greasycratez") / PS + 1.0 * 11
+    """Our mark where the maker's logo sits: the pixel crate and GREASYCRATEZ in tracked capitals."""
+    f_size, tr = 15, 1.6
+    tw = sum(p.d.textlength(ch, font=font(FONT_SEMI, f_size * PS)) for ch in "GREASYCRATEZ") / PS + tr * 11
     total = 22 + 9 + tw
     x0 = cx - total / 2
     pixels(p, "crate", x0, cy - 11, 2.0, fill)
-    p.text((x0 + 31, cy), "greasycratez", f_size, fill, track=1.0, anchor="lm")
+    p.text((x0 + 31, cy), "GREASYCRATEZ", f_size, fill, track=tr, anchor="lm", path=FONT_SEMI)
 
 
 # ------------------------------------------------------------------------------------------------------------------
@@ -888,7 +877,7 @@ def face_print(p):
         else:
             p.text((x + 5, y + (2 if a > 100 else 0)), t, leg_sz, track=0.6, anchor="lm")
     p.text((ROW2_X[2], NAME_Y["Seq Mult"]), "SEQUENCER MULT", name_sz, track=0.5)
-    # --- the name block: chunky block letters, the script flourish, the glyph line --------------------------------------
+    # --- the name block: chunky block letters, our pixel crate, the glyph line --------------------------------------
     # two stacked lines (BIT / BRATZ) that sit between Q-Link banks A and C with a clear margin
     cap_h = 32
     cx = WORD_CX
@@ -897,9 +886,8 @@ def face_print(p):
     xl = cx - w2 / 2
     p.paste_mask(m1, (xl - 4.0 / PS, WORD_Y - 4.0 / PS))
     p.paste_mask(m2, (xl - 4.0 / PS, WORD_Y + cap_h + 9 - 4.0 / PS))
-    gm = script_mask("gc", 34)
-    p.paste_mask(gm, (xl + w1 + 4, WORD_Y - 14))
-    icons = ("crate", "pacifier", "record", "skull", "heart")
+    pixels(p, "crate", xl + w1 + 16, WORD_Y + 3, 2.4)
+    icons = ("pacifier", "record", "skull", "heart", "bolt")
     gap = 9
     gx = cx - (len(icons) * 22 + (len(icons) - 1) * gap) / 2
     for n in icons:
