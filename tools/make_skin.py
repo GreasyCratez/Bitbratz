@@ -6,9 +6,8 @@ briefs/Bitbratz-ref, never shipped): a gloss black die-cast box seen from above,
 top (the two outer ones of the top row large), a white triangle pointer, printed white tick rings and stop legends in a
 thin condensed letter, a chunky white block name with a small script flourish and a line of little glyphs under it,
 an amber lamp on each side, two chrome footswitches. No maker name, logo, product name or copied artwork: the name
-block is our own drawn BITBRATZ (the Z is a pixel staircase), the flourish is our "gc", the glyph line is a row of
-8-bit icons (crate, pacifier, record, skull, heart, bolt) and the mark between the footswitches is the crate with
-"greasycratez".
+block is our own drawn BITBRATZ (the Z is a pixel staircase), the flourish is our pixel crate, the glyph line is a row
+of 8-bit icons (pacifier, record, skull, heart, bolt) and the mark between the footswitches is our Greasy.wtf logo.
 
 Everything solid is rendered, not drawn flat: height maps and analytic shapes, supersampled, one top-left light, a
 studio environment for chrome, contact shadows on the paint. The knob body and its spun top are baked into the page
@@ -47,7 +46,6 @@ import bent_spec   # noqa: E402
 
 FONT_LABEL = os.path.join(HERE, "fonts", "BarlowSemiCondensed-Medium.ttf")   # OFL (Barlow): the thin condensed print
 FONT_SEMI = os.path.join(HERE, "fonts", "BarlowSemiCondensed-SemiBold.ttf")  # OFL (Barlow)
-FONT_SCRIPT = os.path.join(HERE, "fonts", "SedgwickAve-Regular.ttf")         # OFL (Sedgwick Ave): the "gc" flourish
 
 # ------------------------------------------------------------------------------------------------------------------
 # Parameters: a mirror of src/bitbratz_params.h (checked against build/params.json)
@@ -788,24 +786,46 @@ def wordmark_mask(cap, text="BITBRATZ"):
     return m, total * cap
 
 
-def script_mask(text, size, shear=0.22):
-    """A slanted marker word (the flourish beside the name), as an 'L' mask at print scale."""
-    f = font(FONT_SCRIPT, size * PS)
-    w = int(ImageDraw.Draw(Image.new("L", (4, 4))).textlength(text, font=f)) + int(size * PS)
-    h = int(size * PS * 1.9)
-    m = Image.new("L", (w, h), 0)
-    ImageDraw.Draw(m).text((size * PS * 0.5, size * PS * 0.2), text, font=f, fill=255, stroke_width=max(1, PS // 3), stroke_fill=255)
-    return m.transform((w, h), Image.AFFINE, (1, shear, -shear * h * 0.5, 0, 1, 0), Image.BICUBIC)
+_GREASY = None
 
 
-def crate_mark(p, cx, cy, fill=PRINT):
-    """Our mark where the maker's logo sits: the pixel crate and 'greasycratez' in the face's thin letter."""
-    f_size = 17
-    tw = sum(p.d.textlength(ch, font=font(FONT_LABEL, f_size * PS)) for ch in "greasycratez") / PS + 1.0 * 11
-    total = 22 + 9 + tw
-    x0 = cx - total / 2
-    pixels(p, "crate", x0, cy - 11, 2.0, fill)
-    p.text((x0 + 31, cy), "greasycratez", f_size, fill, track=1.0, anchor="lm")
+def greasy_alpha(w=None, h=None):
+    """The Greasy.wtf logo (dripping Greasy script and the .wtf crate) as an L mask, w pixels wide or h tall. It comes
+    from greasy_wtf.png beside this file, so the panel shows through the crate's lattice."""
+    global _GREASY
+    if _GREASY is None:
+        _GREASY = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "greasy_wtf.png")).convert("L")
+    if h is None:
+        h = w * _GREASY.height / _GREASY.width
+    h = max(1, int(round(h)))
+    w = max(1, int(round(_GREASY.width * h / _GREASY.height)))
+    return _GREASY.resize((w, h), Image.LANCZOS)
+
+
+def greasy_mark(im, x, y, h, col, a=255, anchor="lt"):
+    """Our mark, the Greasy.wtf logo, h pixels tall in one ink col, laid on im (RGB or RGBA). anchor is two letters,
+    l/m/r then t/m/b, for the point x, y. Returns the box it took (x0, y0, w, h)."""
+    m = greasy_alpha(h=h)
+    w, h = m.size
+    if a < 255:
+        m = m.point(lambda v: v * a // 255)
+    x0 = int(round(x - {"l": 0, "m": w / 2, "r": w}[anchor[0]]))
+    y0 = int(round(y - {"t": 0, "m": h / 2, "b": h}[anchor[1]]))
+    if im.mode == "RGBA":
+        lay = Image.new("RGBA", (w, h), tuple(col[:3]) + (0,))
+        lay.putalpha(m)
+        im.alpha_composite(lay, (x0, y0))
+    else:
+        im.paste(tuple(col[:3]), (x0, y0, x0 + w, y0 + h), m)
+    return x0, y0, w, h
+
+
+def greasy_print(p, x, y, h, fill=PRINT, anchor="mm"):
+    """Our Greasy.wtf logo printed on the face, h pixels tall, placed by anchor at x, y (print units)."""
+    m = greasy_alpha(h=h * PS)
+    x0 = x - {"l": 0, "m": m.width / 2, "r": m.width}[anchor[0]] / PS
+    y0 = y - {"t": 0, "m": m.height / 2, "b": m.height}[anchor[1]] / PS
+    p.paste_mask(m, (x0, y0), fill)
 
 
 # ------------------------------------------------------------------------------------------------------------------
@@ -888,7 +908,7 @@ def face_print(p):
         else:
             p.text((x + 5, y + (2 if a > 100 else 0)), t, leg_sz, track=0.6, anchor="lm")
     p.text((ROW2_X[2], NAME_Y["Seq Mult"]), "SEQUENCER MULT", name_sz, track=0.5)
-    # --- the name block: chunky block letters, the script flourish, the glyph line --------------------------------------
+    # --- the name block: chunky block letters, our pixel crate, the glyph line --------------------------------------
     # two stacked lines (BIT / BRATZ) that sit between Q-Link banks A and C with a clear margin
     cap_h = 32
     cx = WORD_CX
@@ -897,9 +917,8 @@ def face_print(p):
     xl = cx - w2 / 2
     p.paste_mask(m1, (xl - 4.0 / PS, WORD_Y - 4.0 / PS))
     p.paste_mask(m2, (xl - 4.0 / PS, WORD_Y + cap_h + 9 - 4.0 / PS))
-    gm = script_mask("gc", 34)
-    p.paste_mask(gm, (xl + w1 + 4, WORD_Y - 14))
-    icons = ("crate", "pacifier", "record", "skull", "heart")
+    pixels(p, "crate", xl + w1 + 16, WORD_Y + 3, 2.4)
+    icons = ("pacifier", "record", "skull", "heart", "bolt")
     gap = 9
     gx = cx - (len(icons) * 22 + (len(icons) - 1) * gap) / 2
     for n in icons:
@@ -911,7 +930,7 @@ def face_print(p):
     p.arc([LAMP_L - 27, LAMP_Y - 21, LAMP_L + 15, LAMP_Y + 21], 138, 222, width=1.6)
     p.text((FS_L, FS_Y + 58), "TAP", name_sz, track=1.8)
     p.text((FS_R, FS_Y + 58), "BYPASS", name_sz, track=1.8)
-    crate_mark(p, WORD_CX, FS_Y + 4)
+    greasy_print(p, WORD_CX, FS_Y + 6, 40)
 
 
 NAME_Y = {"Sample Rate": 170, "Filter": 153, "Bits": 170, "Stutter": 340, "Sequencer": 334, "Seq Mult": 340}

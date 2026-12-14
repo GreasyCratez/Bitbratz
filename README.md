@@ -67,9 +67,9 @@ locked, logged or read from disk in `process()`.
 
 Skin 0.1.1 (reskin 2026-12-08): a gloss black die-cast box with a soft reflection line and a rounded, lit edge; six
 black knobs with a spun-aluminium conic top (the two outer top ones large), white triangle pointers and printed tick
-rings and stop legends in a thin condensed letter; a chunky white block wordmark stacked BIT / BRATZ (so no Q-Link frame crosses it) with our script "gc", a row of 8-bit
-glyphs (crate, pacifier, record, skull, heart) under it; amber lamps; two round-collar chrome footswitches; our crate
-mark with "greasycratez" between them. The ALT layer and OURS controls sit on a second, slimmer gloss-black box bolted
+rings and stop legends in a thin condensed letter; a chunky white block wordmark stacked BIT / BRATZ (so no Q-Link frame crosses it) with our pixel crate, a row of 8-bit
+glyphs (pacifier, record, skull, heart, bolt) under it; amber lamps; two round-collar chrome footswitches; our
+Greasy.wtf logo between them. The ALT layer and OURS controls sit on a second, slimmer gloss-black box bolted
 to the side. BENT page unchanged. No maker name, logo or product name anywhere.
 
 ## Status
