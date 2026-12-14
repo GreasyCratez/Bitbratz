@@ -536,7 +536,8 @@ private:
         if (stState_ == 2)
         {
             // hold pressed / released during playback
-            if (holdFlag_) stInf_ = true;
+            // (mark it as hold-made, or a hold pressed mid-playback is never released: the note stuck on)
+            if (holdFlag_) { stInf_ = true; stByHold_ = true; }
             else if (stByHold_ && stInf_) { stInf_ = false; stByHold_ = false; stState_ = 3; }
         }
         if (stState_ == 2 || stState_ == 3)

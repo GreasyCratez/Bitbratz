@@ -268,6 +268,19 @@ int main()
         run(e2, s2, a); s2.hold = false; const auto ob = run(e2, s2, b);
         CHECK(rms(ob, 4800, ob.size()) < 1e-4, "hold release leaves energy %.5f", rms(ob, 4800, ob.size()));
     }
+    for (float sv : { 1.0f, 18.0f, 87.0f })   // (46 has already finished by 0.7 s: nothing to catch)
+    {   // hold pressed WHILE the stutter is already playing, then released: it must let go (it used to stick on)
+        btb::Engine e; btb::Settings s = clean(); s.stutter = sv; s.bpm = 120.0; s.hold = false;
+        const auto in = burst(6.0, 0.5, 0.010);
+        auto seg = [&](double a, double b) { return std::vector<float>(in.begin() + (long)(a * FS), in.begin() + (long)(b * FS)); };
+        run(e, s, seg(0.0, 0.7));                           // snippet armed / first repeat playing
+        s.hold = true;  const auto oh = run(e, s, seg(0.7, 2.5));
+        s.hold = false; const auto orel = run(e, s, seg(2.5, 6.0));
+        const double during = rms(oh, 48000, oh.size()), after = rms(orel, 4800, orel.size());
+        std::printf("MEASURE hold mid-play, stutter %.0f: rms while held %.4f, after release %.6f\n", sv, during, after);
+        CHECK(during > 1e-3, "hold mid-play (stutter %.0f) did not keep repeating (%.5f)", sv, during);
+        CHECK(after < 1e-4, "hold mid-play (stutter %.0f) stuck on after release (%.5f)", sv, after);
+    }
     {   // click-free stutter in and out: a sine gated in
         btb::Engine e; btb::Settings s = clean(); s.stutter = 18; s.bpm = 120.0;
         std::vector<float> in((size_t)(3 * FS), 0.0f);
