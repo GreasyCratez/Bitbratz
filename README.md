@@ -10,10 +10,10 @@ Enhancements (Beta), Custom Plug-In Support), installed through the microSD card
 
 ## Controls
 
-PEDAL page (the face): **Sample Rate** (48 Hz to 48 kHz), **Filter** (ladder low-pass 96 Hz to 24 kHz, fully up = open),
+PEDAL page (the pedal and its control deck): **Sample Rate** (48 Hz to 48 kHz), **Filter** (ladder low-pass 96 Hz to 24 kHz, fully up = open),
 **Bits** (1 to 24), **Stutter** (off, three speeds x seven repeat counts, random), **Sequencer** (off, 1, 2, 4, 8 passes,
 loop), **Seq Mult** (x1 to x128), the type switch (**Pitch / Filter / Rate** sequence), **Tap** (tap tempo), **Hold**
-(freezes the stutter), **Engage** (bypass). HIDDEN page: the six sequencer **steps** (0 = skip, 127 = mute; pitch -12 to
+(freezes the stutter), **Engage** (bypass). HIDDEN page (the same pedal, the deck shows): the six sequencer **steps** (0 = skip, 127 = mute; pitch -12 to
 +12 semitones, otherwise 0 to 100 % of the knob). OURS column: **Level**, **Mix** (100 % = the pedal's Kill Dry),
 **Tempo**, **Sync MPC**.
 
@@ -65,14 +65,17 @@ locked, logged or read from disk in `process()`.
 
 ## Look
 
-Skin 0.1.1 (reskin 2026-12-08): a gloss black die-cast box with a soft reflection line and a rounded, lit edge; six
-black knobs with a spun-aluminium conic top (the two outer top ones large), white triangle pointers and printed tick
-rings and stop legends in a thin condensed letter; a chunky white block wordmark stacked BIT / BRATZ (so no Q-Link frame crosses it) with our pixel crate, a row of 8-bit
-glyphs (pacifier, record, skull, heart, bolt) under it; amber lamps; two round-collar chrome footswitches; our
-Greasy.wtf logo between them. The ALT layer and OURS controls sit on a second, slimmer gloss-black box bolted
-to the side. BENT page unchanged. No maker name, logo or product name anywhere.
+Skin 0.2.0 (3D face, 2026-12-18): the pedal is a path-traced 3D object lying on a butcher-block desk: a gloss black
+die-cast box with rounded corners and side jacks, six black knobs with spun-aluminium tops and white triangle pointers,
+printed tick rings and stop legends, the chunky BIT / BRATZ block name with our pixel crate, a row of 8-bit glyphs
+(pacifier, record, skull, heart, bolt), amber lamps, two chrome footswitches and our Greasy.wtf mark between them.
+Beside it, a black control deck carries the four Q-Link columns with names and live values (on HIDDEN: the six steps and
+OURS). The sequencer steps are now on the HIDDEN page only. BENT page unchanged. No maker name, logo or product name
+anywhere. The plates are baked with Blender (`tools/render_pedal.py`) and checked in, so building needs no Blender.
 
 ## Status
+
+0.2.0 (2026-12-18): skin only (3D face); built and tested offline; tested on the MPC Key 61 (MPC OS 3.11.0.12), 2026-12-19.
 
 0.1.2 (2026-12-10): skin only: the status LEDs glow when on and stay dark when off, so a footswitch's state reads at a glance (`tools/led_glow.py`). Built and tested offline 2026-12-10 (validator 0 errors / 0 warnings, host_sim PASS, Q-Links unchanged), released on GitHub 2026-12-10; tested on the MPC Key 61 (MPC OS 3.10.1.12) on 2026-12-10.
 
@@ -97,6 +100,7 @@ are used for the skin art (licences in tools/fonts).
 
 ## Changes
 
+* **0.2.0** (2026-12-18): Skin only: the pedal is now a 3D object on a wooden desk with a control deck beside it; the sequencer steps moved to the HIDDEN page. Sound, parameters and Q-Links unchanged.
 * **0.1.4** (2026-12-14): the Greasy.wtf mark replaces the old logo on the panel; refreshed screenshot. Sound and parameters unchanged.
 * **0.1.3** (2026-12-12): Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.
 * **0.1.2** (2026-12-10): The status LED now glows when the pedal is on and stays dark when it is off, so the

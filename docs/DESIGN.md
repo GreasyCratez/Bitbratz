@@ -129,3 +129,24 @@ Still differs: the real gloss shows a broad photographic reflection of the room 
 horizon; the real footswitch nut is a little more worn and irregular; the wordmark is chunkier than the real thin
 geometric letter (deliberate); the glyph row replaces the second-language line. Q-Link assignments are
 unchanged.
+
+## 3D face (0.2.0, 2026-12-18)
+
+Skin only. The 0.1.x face made solid, by the handbook's 3D route (pedal-3d-process.md, desk-and-margins.md).
+
+- `tools/face_geom.py` positions (measured on the reference photo), `face_paint.py` the flat print and the spun cap
+  texture, `desk_wood.py` the desk, `render_pedal.py` the Blender bake. Results are checked in under `tools/chassis/`.
+- Re-bake: `python tools/face_paint.py`, `python tools/desk_wood.py`, then
+  `blender -b -P tools/render_pedal.py` three times: `-- --parts`, `-- --desk`, and with no argument (`-- --dry` frames,
+  `-- --draft` looks). Delete `desk_albedo.png`, `desk_height.png` and any `*_draft.png` from `tools/chassis/` after.
+- The pedal keeps its own layout, so the values moved to the control deck beside it: the deck carries the Q-Link columns.
+  The pedal's knobs, lamps and footswitches stay live. Its three small sequencer-type lamps are now display only (26 px
+  rows are too small to touch); the TYPE keys on the deck choose.
+- Layout change: the six step knobs are on the HIDDEN page only (0.1.x showed them on both pages). Q-Links, parameters
+  and sound are unchanged.
+- The deck's HOLD and SYNC keys are `holdkey_*` / `synckey_*`, not `lamp*`: led_glow would size a halo from the whole key,
+  name and all. Their lit picture carries its own halo.
+- BENT is unchanged to the eye; its three RAM keys take touches over 48 px instead of 40.
+- Against the photo: the pedal is drawn a little squarer in the corners' gloss and the print slightly larger than life
+  (12 to 17 face units) so it reads on the MPC screen; side jacks are ours.
+
