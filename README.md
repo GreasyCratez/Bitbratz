@@ -1,5 +1,7 @@
 # Bitbratz
 
+![Bitbratz](docs/screenshots/bitbratz.png)
+
 A bit and sample-rate crusher for the MPC with a ladder low-pass, a pick-triggered stutter and a six-step sequencer
 that steps pitch, sample rate or filter, modelled on the Meris Ottobit Jr. pedal. Effect, stereo in / out. Every knob
 holds the pedal's own MIDI CC value (see `docs/CC-MAP.md`). BENT page: GC-45.
